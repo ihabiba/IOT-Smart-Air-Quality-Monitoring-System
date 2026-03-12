@@ -1,8 +1,60 @@
 # Smart Air Quality Monitoring System
 
-This project is a high-accuracy **IoT-driven solution** engineered for real-time atmospheric tracking and automated hazard mitigation. By leveraging the **ESP32** platform and cloud-based analytics, the system provides a seamless bridge between physical sensor data and remote decision-making.
+An IoT-based environmental monitoring system designed to detect unsafe indoor air conditions and trigger automated safety responses in real time.
 
-The project directly supports the United Nations **Sustainable Development Goals (SDG 11: Sustainable Cities and Communities)** by providing affordable technology that ensures environmental safety and awareness.
+The system uses an **ESP32 microcontroller** connected to environmental sensors to continuously monitor **temperature, humidity, and gas concentration**. Sensor readings are processed locally and transmitted to cloud platforms using **HTTP and MQTT protocols**, enabling real-time dashboards, alerts, and automated responses.
+
+When unsafe conditions are detected, the system automatically triggers **visual and audible alerts**, activates a **ventilation fan**, and sends **remote notifications via a Telegram bot**. Data is also logged to cloud dashboards for monitoring and analysis.
+
+This project demonstrates how **IoT sensing, cloud communication, and data visualization** can be integrated to create a scalable environmental monitoring solution for homes, workplaces, and industrial environments.
+
+---
+
+## Problem Statement
+
+Indoor air pollution, gas leaks, and poor environmental conditions pose serious health and safety risks. Many traditional monitoring systems lack:
+
+- real-time alerts  
+- remote monitoring capabilities  
+- automated response mechanisms  
+
+A low-cost IoT-based system is required to continuously monitor air quality and notify users immediately when unsafe conditions occur. :contentReference[oaicite:1]{index=1}
+
+---
+
+## Project Objectives
+
+The system is designed to:
+
+- Monitor **temperature, humidity, and gas levels in real time**
+- Classify air quality into **SAFE, WARNING, or UNSAFE**
+- Automatically control actuators such as **ventilation fans**
+- Send alerts and visualize environmental data on **cloud dashboards** :contentReference[oaicite:2]{index=2}
+
+---
+
+## Key Features
+
+- **Real-Time Environmental Monitoring**  
+  Continuous sensing of temperature, humidity, and gas concentration using connected environmental sensors.
+
+- **Air Quality Classification**  
+  Threshold-based decision logic classifies conditions into:
+  - SAFE
+  - WARNING
+  - UNSAFE
+
+- **Automated Response System**  
+  When unsafe thresholds are exceeded, the system automatically activates the **ventilation fan** and triggers alarms.
+
+- **Multi-Channel Alerts**  
+  Users receive alerts through:
+  - LED and buzzer alarms
+  - Telegram bot notifications
+  - cloud dashboard alerts
+
+- **Cloud Data Visualization**  
+  Sensor data is transmitted to **ThingsBoard and Firebase** dashboards for real-time monitoring and historical analysis.
 
 ---
 
@@ -12,49 +64,23 @@ The project directly supports the United Nations **Sustainable Development Goals
 
 ---
 
-## 🚀 Key Features
+## Tech Stack
 
-* **🌡️ Precision Sensing**: Utilizes a **DHT22 sensor** to capture high-resolution temperature and humidity data.
-* **🚨 Dual-Layer Alerting**: Features an on-site **Active Buzzer/LED alarm** for immediate warnings and **Arduino IoT Cloud notifications** for remote monitoring.
-* **📱 Local Visualization**: Real-time data streaming to a **128x64 SSD1306 OLED display** for instant status checks without a mobile device.
-* **⚙️ Intelligent Automation**: Integrated **Relay module** configured to automatically trigger external ventilation or cooling systems when thresholds are breached.
-* **☁️ Cloud Integration**: Full synchronization with **Arduino IoT Cloud** for real-time dashboarding, data logging, and historical trend analysis.
+**Hardware**
+- ESP32 DevKit
+- DHT22 temperature & humidity sensor
+- Gas sensor (analog input)
+- Relay-controlled ventilation fan
+- LED indicators
+- Active buzzer
+- LCD (20×4) and OLED displays
 
----
-
-## 🛠️ Tech Stack
-
-* **Microcontroller**: ESP32 (WROOM-32)
-* **Sensors & Actuators**: DHT22, 5V Relay, Active Buzzer, OLED Display
-* **Communication**: Wi-Fi / MQTT Protocol
-* **Cloud Infrastructure**: Arduino IoT Cloud & Firebase
-* **Programming**: C++ / Arduino Framework
-
----
-
-## 🧠 System Architecture & Methodology
-
-The system is built on a **Modular Layered Architecture** designed to ensure **99% reliability** in safety-critical communications. 
-
-### **Architectural Layers:**
-1.  **Hardware Layer**: Low-level interfacing with sensors (DHT22) and output modules (Relay, Buzzer).
-2.  **Core Application Layer**: Logic engine responsible for threshold monitoring and interrupt handling.
-3.  **Communication Layer**: Manages secure Wi-Fi handshakes and MQTT data packets for cloud transmission.
-4.  **Backend System**: Cloud-based storage and remote dashboard synchronization.
-
-
-
-### **Development Workflow:**
-The project followed an **Agile / Test-Driven Development (TDD)** approach. Every feature—from the relay trigger to the cloud push—was first simulated and unit-tested to ensure stability before deployment to the physical ESP32 hardware.
-
----
-
-## ✅ Testing & Quality Assurance
-
-To ensure the system is "production-ready," it underwent rigorous testing phases:
-* **Unit Testing**: Verified individual function logic for `DetectObstacles()` and `CalculateRoute()`.
-* **Component Testing**: Evaluated the interaction between the sensor inputs and the relay/alarm outputs.
-* **Alpha/Beta User Testing**: Conducted with target users to optimize the UI/UX on both the OLED screen and the mobile cloud dashboard.
+**Software & Cloud**
+- C++ (Arduino framework)
+- MQTT / HTTP communication
+- ThingsBoard dashboard
+- Firebase realtime database
+- Telegram Bot API
 
 ---
 
